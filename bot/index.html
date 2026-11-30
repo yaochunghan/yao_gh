@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="姚老師分身">
+<meta name="apple-mobile-web-app-title" content="姚組 AI 助教">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f5f3ed">
-<title>姚老師的數位分身｜姚組</title>
+<title>姚組 AI 助教</title>
 <style>
   /* 配色對齊 yao work 公開課程頁（foundation）那套「壞掉」視覺系統：
      米白底、螢光黃綠強調色、純黑細邊框、無陰影。深色模式沿用同一個強調色，
@@ -130,7 +130,7 @@
 <div class="app">
   <header>
     <div>
-      <h1>姚老師的數位分身</h1>
+      <h1>姚組 AI 助教</h1>
       <div class="sub">姚組限定 24h都在</div>
     </div>
     <div class="hdr">
@@ -146,7 +146,7 @@
   <section id="login">
     <div class="card">
       <h2>同學好</h2>
-      <p>輸入<strong class="hl">學號後四碼</strong>才開始對話。分身會陪你把想法想清楚。</p>
+      <p>輸入<strong class="hl">學號後四碼</strong>才開始對話。AI 助教會陪你把想法想清楚。</p>
       <input id="sno" inputmode="text" autocomplete="username" placeholder="學號後四碼">
       <input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="四位數密碼">
       <button id="login-btn" class="primary" type="button">進入</button>
@@ -176,7 +176,7 @@
 
 <script>
 const API = "https://mqixdbatdkbiabptrjww.supabase.co/functions/v1/socratic-bot";
-const APP_VERSION = "v1.18";
+const APP_VERSION = "v1.19";
 const IDLE_MINUTES = 20; // 閒置多久自動登出
 let knowledgeUpdated = "";
 function fmtUpdated(iso) {
@@ -284,7 +284,7 @@ function greet() {
 
 async function enter(sno, pin) {
   studentNo = sno;
-  const { name, updated, token, grade } = await call({ action: "login", pin });
+  const { name, updated, token, grade, rename_notice } = await call({ action: "login", pin, supports_rename: true });
   studentGrade = grade || "";
   sessionToken = token || "";
   studentName = name;
@@ -295,6 +295,9 @@ async function enter(sno, pin) {
   $("who").textContent = name;
   convId = uuid(); // 每次登入都是新的對話，不載入之前的內容
   $("msgs").innerHTML = "";
+  if (rename_notice) {
+    note("改名通知：「姚老師的數位分身」從今天起改名為「姚組 AI 助教」。因為它不是姚老師本人，也不替老師傳話，它的工作是陪你把想法想清楚，叫「助教」比較名副其實。用法和你的資料都不變。");
+  }
   greet();
   resetIdle();
   $("q").focus();
